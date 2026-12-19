@@ -3,6 +3,10 @@
 
 **Joonghoe Kim** · Applied labor economics · South Korea, 2009–2023
 
+**[Manuscript · 2025 MPP thesis (PDF)](Manuscript.pdf)** · [Figures](figure/README.md) · [Tables](Tables.pdf) · [Stata code](stata/)
+
+The manuscript is the 2025 KDI School thesis. This public copy omits a duplicate title page, the signed approval page and a blank page. The text, results and original page numbering are preserved.
+
 How do workers’ hours and job satisfaction vary with labor shortages in their industry? This repository builds a worker-year panel from the Korean Labor and Income Panel Study (KLIPS) and matches it to establishment-level survey aggregates (OLFSE).
 
 **Status** — Research code for the journal revision. The current workflow ends at sample construction. The revised estimates and paper tables have yet to be reproduced. The repository includes aggregate thesis tables. Survey microdata and intermediate panels remain private.
