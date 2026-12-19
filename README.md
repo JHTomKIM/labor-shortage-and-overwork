@@ -31,10 +31,6 @@ How do workers’ hours and job satisfaction vary with labor shortages in their 
 
 The original thesis used different satisfaction items and shortage measures. These exhibits document the earlier analysis.
 
-| [Weekly hours and job satisfaction](figure/04-hours-satisfaction.png) | [Shortage rates by cluster](figure/06-cluster-trends-annotated.png) |
-|---|---|
-| ![Weekly hours and job satisfaction](figure/04-hours-satisfaction.png) | ![Shortage rates by cluster](figure/06-cluster-trends-annotated.png) |
-
 ### Original R scripts
 
 - [Clustering and plots](R/plot_clustering_process.R) uses local thesis files `lbs.dta`, `lbs_average.dta`, `lbs_average_tot.dta` and `lbs_cluster.dta`.
