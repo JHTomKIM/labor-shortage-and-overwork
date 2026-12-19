@@ -3,7 +3,7 @@
 
 **Joonghoe Kim** · Applied labor economics · South Korea, 2009–2023
 
-**[Manuscript · 2025 MPP thesis (PDF)](Manuscript.pdf)** · [LaTeX](main.tex) · [References](reference.bib) · [Figures](figure/README.md) · [Tables](Tables.pdf) · [Stata code](stata/)
+**[Manuscript · 2025 MPP thesis (PDF)](Manuscript.pdf)** · [LaTeX](main.tex) · [References](reference.bib) · [Figures](figure/README.md) · [Tables](Tables.pdf) · [Analysis](Analysis/README.md) · [Panel construction](stata/)
 
 The manuscript is the 2025 KDI School thesis. This public copy omits a duplicate title page, the signed approval page and a blank page. The text, results and original page numbering are preserved.
 
@@ -12,6 +12,18 @@ The [LaTeX source](main.tex) contains the thesis tables inline and loads [refere
 How do workers’ hours and job satisfaction vary with labor shortages in their industry? This repository builds a worker-year panel from the Korean Labor and Income Panel Study (KLIPS) and matches it to establishment-level survey aggregates (OLFSE).
 
 **Status** — Research code for the journal revision. The current workflow ends at sample construction. The revised estimates and paper tables have yet to be reproduced. The repository includes aggregate thesis tables. Survey microdata and intermediate panels remain private.
+
+### Analysis
+
+[Econometric specifications and figure guide](Analysis/README.md) · [Run the thesis analysis](Analysis/run.do)
+
+| Study component | Code |
+|---|---|
+| Sample summaries and group comparisons | [Descriptive statistics](Analysis/01_descriptives.do) |
+| Labor shortages and working time | [Fixed effects and overtime participation](Analysis/02_hours.do) |
+| Hours and job satisfaction | [Ordered logit and reduced-form diagnostics](Analysis/03_satisfaction.do) |
+| Instrumental variables | [2SPS and first-stage diagnostics](Analysis/04_predictors.do) |
+| Empirical figures | [Hours and CDF gaps](Analysis/05_figures.do) · [Trends, heatmap and clustering](Analysis/06_figures.R) |
 
 ### Thesis figures and tables
 
@@ -29,7 +41,7 @@ The original thesis used different satisfaction items and shortage measures. The
 - [Overtime participation](R/logistics_worktime_40.R) uses the original `final_data_lsr.dta`. Run these two scripts from a directory containing the corresponding inputs.
 - [Table export](R/table_export.R) reads the 18 aggregate CSV files from `final_tables/`. See the [layout notes](table_tex/README.md) before rerunning it.
 
-### Read the code
+### Journal revision · Panel construction
 
 | Stage | What it does | Check |
 |---|---|---|
@@ -76,4 +88,4 @@ All series except `national_size` also need 2018_2020 and 2021_2023. For example
 - The final sample requires both `lsr_mid` (national division × size) and `lsr_regional` (regional section × size). The five-item satisfaction mean requires all five responses. The overtime indicator is one for more than 40 weekly hours.
 - Hourly pay uses reported hours in its denominator. The Article 59 indicator approximates industry coverage. Neither construction by itself identifies a causal effect.
 
-[Earlier model specifications](archive/legacy_models.do) use the thesis-era files and variables, including `js_composite` and `labor_shortage_rate`. The file exits immediately to prevent accidental execution. Those models require separate validation and are excluded from the build.
+[Original thesis commands](archive/legacy_models.do) are preserved for comparison. Use [Analysis/run.do](Analysis/run.do) with the original thesis panel to run the models separately.
