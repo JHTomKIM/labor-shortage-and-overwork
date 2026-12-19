@@ -16,3 +16,23 @@
 .Rproj.user/
 .DS_Store
 .env*
+
+# Archived aggregate table inputs only
+!/final_tables/History of working hour regulations.csv
+!/final_tables/KSIC.csv
+!/final_tables/su_demo1.csv
+!/final_tables/su_work1.csv
+!/final_tables/working hour distribution.csv
+!/final_tables/su_desc1.csv
+!/final_tables/cluster_work.csv
+!/final_tables/est00.csv
+!/final_tables/est_cl.csv
+!/final_tables/est_cl_00.csv
+!/final_tables/est0.csv
+!/final_tables/est5.csv
+!/final_tables/iv_result.csv
+!/final_tables/variable.csv
+!/final_tables/su_desc2.csv
+!/final_tables/summary_js.csv
+!/final_tables/est3.csv
+!/final_tables/est2.csv

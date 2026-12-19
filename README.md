@@ -5,7 +5,23 @@
 
 How do workers’ hours and job satisfaction vary with labor shortages in their industry? This repository builds a worker-year panel from the Korean Labor and Income Panel Study (KLIPS) and matches it to establishment-level survey aggregates (OLFSE).
 
-**Status** — Research code for the journal revision. The current workflow ends at sample construction. The revised estimates and paper tables have yet to be reproduced. No survey records or derived data are distributed here.
+**Status** — Research code for the journal revision. The current workflow ends at sample construction. The revised estimates and paper tables have yet to be reproduced. The repository includes aggregate thesis tables. Survey microdata and intermediate panels remain private.
+
+### Thesis figures and tables
+
+[Figure gallery](figure/README.md) · [Tables PDF](Tables.pdf) · [Table sources and CSV files](table_tex/README.md)
+
+The original thesis used different satisfaction items and shortage measures. These exhibits document the earlier analysis.
+
+| [Weekly hours and job satisfaction](figure/04-hours-satisfaction.png) | [Shortage rates by cluster](figure/06-cluster-trends-annotated.png) |
+|---|---|
+| ![Weekly hours and job satisfaction](figure/04-hours-satisfaction.png) | ![Shortage rates by cluster](figure/06-cluster-trends-annotated.png) |
+
+### Original R scripts
+
+- [Clustering and plots](R/plot_clustering_process.R) uses local thesis files `lbs.dta`, `lbs_average.dta`, `lbs_average_tot.dta` and `lbs_cluster.dta`.
+- [Overtime participation](R/logistics_worktime_40.R) uses the original `final_data_lsr.dta`. Run these two scripts from a directory containing the corresponding inputs.
+- [Table export](R/table_export.R) reads the 18 aggregate CSV files from `final_tables/`. See the [layout notes](table_tex/README.md) before rerunning it.
 
 ### Read the code
 
