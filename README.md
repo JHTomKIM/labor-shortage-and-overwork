@@ -1,2 +1,57 @@
-# labor-shortage-and-overwork
-Industrial labor shortages, working hours and job satisfaction in South Korea, 2009–2023. Stata code for panel construction and linkage.
+# Burnout from Overwork
+## Job Disutility under Industrial Labor Shortage
+
+**Joonghoe Kim** · Applied labor economics · South Korea, 2009–2023
+
+How do workers’ hours and job satisfaction vary with labor shortages in their industry? This repository builds a worker-year panel from the Korean Labor and Income Panel Study (KLIPS) and matches it to establishment-level survey aggregates (OLFSE).
+
+**Status** — Research code for the journal revision. The current workflow ends at sample construction. The revised estimates and paper tables have yet to be reproduced. No survey records or derived data are distributed here.
+
+### Read the code
+
+| Stage | What it does | Check |
+|---|---|---|
+| [01 · Panel](stata/01_panel.do) | Reads worker and household panels and joins on household and year | Entry cohorts and panel length |
+| [02 · Measures](stata/02_variables.do) | Constructs hours, earnings, worker outcomes and industry groupings | Unmapped divisions and Article 59 proxy by year |
+| [03 · Shortages](stata/03_shortages.do) | Converts five half-year series into annual cell panels | Unique keys and row counts after reshape |
+| [04 · Linkage](stata/04_linkage.do) | Links two shortage measures, restricts ages to 18–75 and applies complete-case filters | Unique worker-years, coverage and gaps |
+
+### Run the build
+
+Use a fresh Unicode-capable Stata session with the repository root as the working directory. The default build stages use built-in commands. Place authorized source files in the paths below. Keep original Korean source headers and values. Then run
+
+```stata
+do 00_master.do check
+do 00_master.do
+```
+
+The first command checks file presence only. The second replaces generated files under `output/`, including `panel_build.log`, the linked sample before restrictions (`rev_linked_sample.dta`) and the final panel (`rev_final_sample.dta`). Keep this directory private. The run has not been tested against licensed inputs.
+
+### Input inventory
+
+- [KLIPS](https://www.kli.re.kr/klips/) — In `data/klips/`, place the two harmonized panels `individual_0827.dta` and `household_0827.dta`. Each must have one record per person-year or household-year, respectively. The analysis retains calendar years 2009–2023.
+- [Ministry of Employment and Labor](https://laborstat.moel.go.kr/) — In `data/olfse/`, supply 15 UTF-8 CSV exports named `<series>_<period>.csv`. Use row 2 for column names, with region, industry and size (in either industry/size order) followed by half-year rates in descending order (H2 before H1). Use the source naming conventions at import.
+
+| Series | Cell definition | Early periods |
+|---|---|---|
+| national_lsr | Section | 2009_2017 |
+| national_size | Section × size | 2009_2017 |
+| regional_lsr | Region × section | 2009_2017 |
+| national_mid | Division × size | 2009_2012, 2013_2017 |
+| regional_size | Region × section × size | 2009_2012, 2013_2017 |
+
+All series except `national_size` also need 2018_2020 and 2021_2023. For example, the final regional size file is `regional_size_2021_2023.csv`.
+
+### Alternative inputs
+
+- To build the additional national section-by-size series for 2018–2023, supply `national_size_2018_2020.csv` and `national_size_2021_2023.csv` and run `do 00_master.do build full`. This adds outputs without changing either worker-level linkage.
+- To [harmonize individual waves](stata/00_waves.do), use `do 00_master.do build standard waves` with 38 files named `klips09p.dta`, `klips09h.dta` through `klips27p.dta`, `klips27h.dta` in `data/klips/`. The earlier 2005 wave is outside the analysis window. Replace `build` with `check` to test input availability in any mode.
+- Run each configuration in a clean output directory to avoid confusing previously generated auxiliary series with current output.
+
+### Interpretation
+
+- The annual rate is the arithmetic mean of the two half-year percentages. Missing either half leaves the year missing. The code uses KSIC Rev. 9 through 2017 and Rev. 10 thereafter.
+- The final sample requires both `lsr_mid` (national division × size) and `lsr_regional` (regional section × size). The five-item satisfaction mean requires all five responses. The overtime indicator is one for more than 40 weekly hours.
+- Hourly pay uses reported hours in its denominator. The Article 59 indicator approximates industry coverage. Neither construction by itself identifies a causal effect.
+
+[Earlier model specifications](archive/legacy_models.do) use the thesis-era files and variables, including `js_composite` and `labor_shortage_rate`. The file exits immediately to prevent accidental execution. Those models require separate validation and are excluded from the build.
